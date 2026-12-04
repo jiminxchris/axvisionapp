@@ -1,0 +1,66 @@
+{
+  "feature_spec": {
+    "version": 1,
+    "orientation": "Pillow ImageOps.exif_transpose",
+    "image_size": [
+      128,
+      128
+    ],
+    "color_mode": "grayscale",
+    "resize": "Pillow LANCZOS; aspect ratio is resized to a fixed square",
+    "pixel_range": [
+      0.0,
+      1.0
+    ],
+    "feature_order": [
+      "HOG feature vector",
+      "brightness mean",
+      "brightness standard deviation",
+      "brightness percentiles p10, p50, p90",
+      "16-bin brightness histogram normalized by pixel count"
+    ],
+    "hog": {
+      "orientations": 9,
+      "pixels_per_cell": [
+        8,
+        8
+      ],
+      "cells_per_block": [
+        2,
+        2
+      ],
+      "block_norm": "L2-Hys",
+      "transform_sqrt": false,
+      "feature_vector": true
+    },
+    "brightness": {
+      "statistics": [
+        "mean",
+        "std",
+        "p10",
+        "p50",
+        "p90"
+      ],
+      "histogram_bins": 16,
+      "histogram_range": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "runtime_versions": {
+    "python": "3.13.17",
+    "numpy": "2.5.5",
+    "scikit_image": "0.26.0",
+    "scikit_learn": "1.9.1"
+  },
+  "threshold_selection": {
+    "criterion": "maximum validation F1 for defect class",
+    "validation_f1": 0.5,
+    "validation_precision": 0.34615384615384615,
+    "validation_recall": 0.9,
+    "threshold": 1.1314908303927806
+  },
+  "score_notice": "defect_margin is a raw decision-function margin, not accuracy, probability, confidence, or a calibrated defect probability.",
+  "scaler_fit_split": "train only"
+}

@@ -1,0 +1,29 @@
+{
+  "selection_rule": "For each true class, take the first two test images ordered by (group, image_path), then interleave normal and defect. Prediction correctness is not used.",
+  "samples": [
+    {
+      "id": "sample-01",
+      "image_path": "public/samples/sample-01.jpg",
+      "group": "kos02",
+      "label": 0
+    },
+    {
+      "id": "sample-02",
+      "image_path": "public/samples/sample-02.jpg",
+      "group": "kos02",
+      "label": 1
+    },
+    {
+      "id": "sample-03",
+      "image_path": "public/samples/sample-03.jpg",
+      "group": "kos02",
+      "label": 0
+    },
+    {
+      "id": "sample-04",
+      "image_path": "public/samples/sample-04.jpg",
+      "group": "kos03",
+      "label": 1
+    }
+  ]
+}
