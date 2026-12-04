@@ -23,7 +23,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 ARTIFACT_PATH = PROJECT_ROOT / "artifacts" / "model.joblib"
 SAMPLE_MANIFEST = PROJECT_ROOT / "artifacts" / "demo_samples.json"
 STATIC_DIR = PROJECT_ROOT / "vision_app" / "static"
-PUBLIC_SAMPLES = PROJECT_ROOT / "public" / "samples"
 DISCLAIMER = (
     "금속 표면 데이터 학습용 교육 모델입니다. 임의 제품의 품질을 보증하거나 "
     "생산 판정을 대체하지 않습니다."
@@ -194,7 +193,7 @@ def list_samples() -> dict:
     samples = read_sample_manifest()
     return {
         "samples": [
-            {"id": sample["id"], "image_url": f"/api/samples/{sample['id']}/image"}
+            {"id": sample["id"], "image_url": f"/static/samples/{sample['id']}.jpg"}
             for sample in samples
         ]
     }
